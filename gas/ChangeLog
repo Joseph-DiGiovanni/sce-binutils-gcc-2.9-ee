@@ -1,5 +1,13 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/tc-mips.c (check_branch_or_jump_insn): New function, SCE
+	local, from Sony's sce-patch.
+	(append_insn): On the R5900, pad a loop of fewer than five
+	instructions with nops before its backward branch and keep the
+	delay slot of a five-instruction loop unfilled.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/tc-mips.c (append_insn): Test the INSN_SYNC flag of the
 	previous instruction with &, not &&, as Sony's ee-as does.
 
