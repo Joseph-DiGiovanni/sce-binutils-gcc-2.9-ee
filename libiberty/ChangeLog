@@ -1,5 +1,12 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* obstack.c (fooround, fooalign, DEFAULT_ALIGNMENT)
+	(DEFAULT_ROUNDING): As in the GNU C library since version 2.4.
+	(_obstack_newchunk): Add the alignment mask to the size of a new
+	chunk, as the GNU C library does.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* pexecute.c: Include <windows.h> if not __CYGWIN32__.
 	(fix_argv): Quote every argument with white space or quotes in
 	it, and an empty one, as the Microsoft C library splits a command

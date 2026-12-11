@@ -82,7 +82,7 @@ gcc/configure runs them unquoted).  From the directory that holds src:
       make CC=i686-linux-gcc CFLAGS="$CFLAGS" LIBIBERTY=)
   done
   B="$PWD/bison/bison -L $PWD/../src/bison/"
-  make CC="$CC" CFLAGS="$CFLAGS" \
+  make CC="$CC" CFLAGS="$CFLAGS -mno-align-double -mno-ms-bitfields" \
     $TOOLS YACC="$B -y" LEX=$PWD/flex/flex all-gas
   make -C gcc CC="$CC" CFLAGS="$CFLAGS" $TOOLS HOST_CC=i686-linux-gcc \
     HOST_CFLAGS='$(INTERNAL_CFLAGS) $(CFLAGS)' BISON="$B" \
@@ -93,7 +93,12 @@ Microsoft linker's branch, and the cache variables answer readline's
 tests, which cannot run on a cross build.  LIBIBERTY keeps flex, which
 needs none of it, from linking with -liberty, as the tree's libiberty,
 built for Windows, does not exist yet.  YACC and LEX name the tree's,
-which a build for another host does not look for.  The programs are
+which a build for another host does not look for.  gas, bfd, opcodes and
+libiberty, which hand each other the same structures, are built with the
+structure layout of i386 GNU/Linux, as gcc/config/i386/x-mingw32 builds
+cc1: MinGW's GCC aligns a long long and a double to 8 in a structure and
+lays bit-fields out as Microsoft's compiler does, and the assembler's
+obstacks would place its frags elsewhere than Sony's.  The programs are
 gas/as-new.exe, gcc/xgcc.exe, gcc/cpp.exe, gcc/cc1.exe and
 gcc/cc1plus.exe; laid out as Sony's release lays out its programs, with
 .exe (bin/ee-gcc.exe, lib/gcc-lib/ee/2.9-ee-991111-01/cpp.exe, cc1.exe
