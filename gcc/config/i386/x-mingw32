@@ -6,4 +6,8 @@
 # object, as some error paths do, is then what Sony's build read
 # there.  The double arithmetic is done on the x87 (-march=i686), as
 # there: the register allocators weigh their candidates with doubles.
-X_CFLAGS = -march=i686 -mno-ms-bitfields -mno-align-double
+# printf and its kin are MinGW's (__USE_MINGW_ANSI_STDIO), which write
+# numbers as the C library of GNU/Linux does; msvcrt's writes an
+# exponent of three digits (1e-009) in the comments of the assembly.
+X_CFLAGS = -march=i686 -mno-ms-bitfields -mno-align-double \
+  -D__USE_MINGW_ANSI_STDIO=1

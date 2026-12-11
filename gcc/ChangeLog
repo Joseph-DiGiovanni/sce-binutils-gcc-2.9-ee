@@ -1,5 +1,10 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/i386/x-mingw32 (X_CFLAGS): Add
+	-D__USE_MINGW_ANSI_STDIO=1.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/i386/x-mingw32: New file.
 	* configure.in (i[34567]86-*-mingw32*): Add i386/x-mingw32 to
 	xmake_file.
