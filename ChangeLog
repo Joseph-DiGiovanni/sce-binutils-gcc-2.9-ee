@@ -1,5 +1,10 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* README.SONY-EE: Build the GNU/Linux assembler with -mms-bitfields
+	and IMITATE_MSVC_BUILD.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* README.SONY-EE: Name the Lombyte patches, licensed under GPL
 	version 3 only.
 

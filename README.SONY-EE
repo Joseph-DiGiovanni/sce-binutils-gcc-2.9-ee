@@ -24,6 +24,7 @@ library), flex, and for the compilers bison 1.25 (the tree of
   mkdir build && cd build
   CC="gcc -m32"
   CFLAGS="-O2 -std=gnu89 -fcommon -fwrapv -fno-strict-aliasing"
+  CFLAGS="$CFLAGS -mms-bitfields -DIMITATE_MSVC_BUILD"
   CC="$CC" CFLAGS="$CFLAGS" ../configure --host=i686-pc-linux-gnu \
     --target=ee --enable-c-cpplib --disable-nls
   make CC="$CC" CFLAGS="$CFLAGS" all-gas
@@ -32,6 +33,13 @@ library), flex, and for the compilers bison 1.25 (the tree of
 
 The assembler is gas/as-new.  The target alias ee stands for
 mips64r5900-sky-elf, the target of Sony's build.
+
+-mms-bitfields lays out structures as MSVC did for Sony's programs
+(MinGW's GCC does so by default), and with IMITATE_MSVC_BUILD the
+assembler takes its obstacks from libiberty's obstack.c, as Sony's
+build did, not from the GNU C library: it allocates frags of the same
+size at the same places, and where a frag ends decides whether it folds
+the difference of two labels at once.
 
 For Windows the programs are cross-built with a MinGW-w64 GCC for i686
 that links with msvcrt.dll (Fedora's mingw32-gcc, for one): Sony built
