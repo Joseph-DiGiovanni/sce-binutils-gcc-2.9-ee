@@ -213,6 +213,12 @@ extern int errno;
 #ifndef O_WRONLY
 # define O_WRONLY 1
 #endif
+/* Windows reads a file opened without O_BINARY as text: it drops the
+   CR before a LF and ends the file at a ^Z.  cpplib reads sources as
+   they are, as on other hosts.  */
+#ifndef O_BINARY
+# define O_BINARY 0
+#endif
 
 /* Some systems define these in, e.g., param.h.  We undefine these names
    here to avoid the warnings.  We prefer to use our definitions since we

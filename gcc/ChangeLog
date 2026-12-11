@@ -1,5 +1,13 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* system.h (O_BINARY): Define as 0 if <fcntl.h> does not.
+	* cppfiles.c (open_include_file_name)
+	(hack_vms_include_specification): Open with O_BINARY.
+	* cpplib.c (cpp_start_read): Likewise.
+	* cppobscure.c (use_obscured_header): Likewise.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* prefix.c (update_path): Turn the separators of the copy of PATH
 	into DIR_SEPARATOR through a char *, not through PATH, which is
 	const.

@@ -5026,7 +5026,7 @@ cpp_start_read (pfile, fname)
   if (fname == NULL || *fname == 0) {
     fname = "";
     f = 0;
-  } else if ((f = open (fname, O_RDONLY, 0666)) < 0)
+  } else if ((f = open (fname, O_RDONLY | O_BINARY, 0666)) < 0)
     cpp_pfatal_with_name (pfile, fname);
 
   /* -MG doesn't select the form of output and must be specified with one of
@@ -5196,7 +5196,7 @@ cpp_start_read (pfile, fname)
         {
 	  if (strcmp (pend->cmd, "-imacros") == 0)
 	    {
-	      int fd = open (pend->arg, O_RDONLY, 0666);
+	      int fd = open (pend->arg, O_RDONLY | O_BINARY, 0666);
 	      if (fd < 0)
 	        {
 	          cpp_perror_with_name (pfile, pend->arg);
@@ -5228,7 +5228,7 @@ cpp_start_read (pfile, fname)
         {
 	  if (strcmp (pend->cmd, "-include") == 0)
 	    {
-	      int fd = open (pend->arg, O_RDONLY, 0666);
+	      int fd = open (pend->arg, O_RDONLY | O_BINARY, 0666);
 	      if (fd < 0)
 	        {
 	          cpp_perror_with_name (pfile, pend->arg);

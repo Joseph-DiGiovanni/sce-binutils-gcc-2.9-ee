@@ -686,7 +686,7 @@ open_include_file_name (pfile, filename)
       if (f != 0)
 	return f;
     }
-  return open (filename, O_RDONLY, 0666);
+  return open (filename, O_RDONLY | O_BINARY, 0666);
 }
 /* END CYGNUS LOCAL - obscured headers */
 
@@ -1344,7 +1344,7 @@ hack_vms_include_specification (fullname)
 
   if (check_filename_before_returning)
     {
-      f = open (fullname, O_RDONLY, 0666);
+      f = open (fullname, O_RDONLY | O_BINARY, 0666);
       if (f >= 0)
 	{
 	  /* The file name is OK as it is, so return it as is.  */

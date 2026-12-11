@@ -416,7 +416,7 @@ use_obscured_header (pfile, filename)
 
   /* The obscured header exists and is up to date, so use it.  */
   cpp_obscure_indirect = 1;
-  return open (obscured_filename, O_RDONLY, 0666);
+  return open (obscured_filename, O_RDONLY | O_BINARY, 0666);
 }
 
 /*
