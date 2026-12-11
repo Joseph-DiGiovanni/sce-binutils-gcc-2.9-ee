@@ -243,8 +243,13 @@ extern int _spawnvp ();
 
 #else /* ! __CYGWIN32__ */
 
-/* This is a kludge to get around the Microsoft C spawn functions' propensity
-   to remove the outermost set of double quotes from all arguments.  */
+/* This is a kludge to get around the Microsoft C spawn functions, which
+   join the arguments into one command line with a space between them;
+   the new program splits that line at white space, and takes quotes,
+   and backslashes before a quote, as quoting.  An argument with white
+   space or quotes in it, or an empty one, goes in quotes, with a
+   backslash before each quote and doubled backslashes before a quote,
+   so that the program gets it as it was.  */
 
 const char * const *
 fix_argv (argvec)
@@ -252,30 +257,38 @@ fix_argv (argvec)
 {
   int i;
 
-  for (i = 1; argvec[i] != 0; i++)
+  for (i = 0; argvec[i] != 0; i++)
     {
-      int len, j;
+      int len, j, quote, backslashes;
       char *temp, *newtemp;
 
       temp = argvec[i];
       len = strlen (temp);
+      quote = len == 0;
       for (j = 0; j < len; j++)
-        {
-          if (temp[j] == '"')
-            {
-              newtemp = xmalloc (len + 2);
-              strncpy (newtemp, temp, j);
-              newtemp [j] = '\\';
-              strncpy (&newtemp [j+1], &temp [j], len-j);
-              newtemp [len+1] = 0;
-              temp = newtemp;
-              len++;
-              j++;
-            }
-        }
+	if (temp[j] == ' ' || temp[j] == '\t' || temp[j] == '"')
+	  quote = 1;
+      if (! quote)
+	continue;
 
-        argvec[i] = temp;
-      }
+      /* No character takes more than two.  */
+      newtemp = xmalloc (2 * len + 3);
+      argvec[i] = newtemp;
+      *newtemp++ = '"';
+      backslashes = 0;
+      for (j = 0; j < len; j++)
+	{
+	  if (temp[j] == '"')
+	    for (; backslashes >= 0; backslashes--)
+	      *newtemp++ = '\\';
+	  backslashes = temp[j] == '\\' ? backslashes + 1 : 0;
+	  *newtemp++ = temp[j];
+	}
+      for (; backslashes > 0; backslashes--)
+	*newtemp++ = '\\';
+      *newtemp++ = '"';
+      *newtemp = 0;
+    }
 
   return (const char * const *) argvec;
 }
@@ -284,6 +297,9 @@ fix_argv (argvec)
 #include <io.h>
 #include <fcntl.h>
 #include <signal.h>
+#ifndef __CYGWIN32__
+#include <windows.h>
+#endif
 
 /* mingw32 headers may not define the following.  */
 
@@ -358,6 +374,13 @@ pexecute (program, argv, this_pname, temp_base, errmsg_fmt, errmsg_arg, flags)
       close (output_desc);
     }
 
+#ifndef __CYGWIN32__
+  /* A program that crashes is to end with the code of its exception, as
+     a program elsewhere ends with a signal, not wait for the user in a
+     dialog box or a debugger first.  Its children inherit this.  */
+  SetErrorMode (SetErrorMode (0) | SEM_NOGPFAULTERRORBOX);
+#endif
+
   pid = (flags & PEXECUTE_SEARCH ? _spawnvp : _spawnv)
     (_P_NOWAIT, program, fix_argv(argv));
 
@@ -409,9 +432,18 @@ pwait (pid, status, flags)
   /* cwait returns the child process exit code in termstat.
      A value of 3 indicates that the child caught a signal, but not
      which one.  Since only SIGABRT, SIGFPE and SIGINT do anything, we
-     report SIGABRT.  */
+     report SIGABRT.  A child that died of an exception ends with its
+     code: report the signal it raises elsewhere.  */
   if (termstat == 3)
     *status = SIGABRT;
+  else if ((unsigned) termstat == EXCEPTION_ACCESS_VIOLATION
+	   || (unsigned) termstat == EXCEPTION_STACK_OVERFLOW)
+    *status = SIGSEGV;
+  else if ((unsigned) termstat == EXCEPTION_ILLEGAL_INSTRUCTION)
+    *status = SIGILL;
+  else if ((unsigned) termstat >= EXCEPTION_FLT_DENORMAL_OPERAND
+	   && (unsigned) termstat <= EXCEPTION_INT_OVERFLOW)
+    *status = SIGFPE;
   else
     *status = (((termstat) & 0xff) << 8);
 

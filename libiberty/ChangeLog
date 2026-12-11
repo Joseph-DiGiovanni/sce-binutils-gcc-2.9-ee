@@ -1,3 +1,14 @@
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* pexecute.c: Include <windows.h> if not __CYGWIN32__.
+	(fix_argv): Quote every argument with white space or quotes in
+	it, and an empty one, as the Microsoft C library splits a command
+	line, argv[0] too.
+	(pexecute): Set SEM_NOGPFAULTERRORBOX before spawning.
+	(pwait): Report an access violation or a stack overflow as SIGSEGV,
+	an illegal instruction as SIGILL and an arithmetic exception as
+	SIGFPE.
+
 1999-03-16  Stan Shebs  <shebs@andros.cygnus.com>
 
 	From Art Haas  <ahaas@neosoft.com>:
