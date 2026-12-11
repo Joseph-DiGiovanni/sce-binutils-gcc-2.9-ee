@@ -1,5 +1,10 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ecoff.c (mark_stabs): After @stabs, add the symbol "GNU as v"
+	VERSION, as Sony's as.exe does.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in (AM_INIT_AUTOMAKE): Version 2.9-ee-991111b.
 	* configure: Likewise.
 

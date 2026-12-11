@@ -3390,6 +3390,11 @@ mark_stabs (ignore)
 			       (symbolS *) NULL,
 			       (bfd_vma) 0, (symint_t) -1,
 			       ECOFF_MARK_STAB (0));
+      /* Sony's as.exe follows it with its name and version.  */
+      (void) add_ecoff_symbol ("GNU as v" VERSION, stNil, scInfo,
+			       (symbolS *) NULL,
+			       (bfd_vma) 0, (symint_t) 2,
+			       ECOFF_MARK_STAB (0));
     }
 }
 
