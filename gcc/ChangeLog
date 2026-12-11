@@ -1,5 +1,10 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* system.h (bcopy): Define as memmove, not memcpy, where the C
+	library has no bcopy.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/i386/x-mingw32 (X_CFLAGS): Add
 	-D__USE_MINGW_ANSI_STDIO=1.
 
