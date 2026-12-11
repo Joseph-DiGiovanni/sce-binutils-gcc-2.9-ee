@@ -1,5 +1,13 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cppobscure.c: Include <utime.h> on hosts other than Windows.
+	* config/i386/x-sn: For the GNU/Linux host too.
+	* configure.in (i[34567]86-*-linux-gnu*): Add i386/x-sn to
+	xmake_file.
+	* configure: Regenerate.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* c-gperf.h: New file, generated from c-parse.gperf by gperf 2.7.1.
 	* config/i386/x-sn: New file.
 	* configure.in (i[34567]86-*-mingw32*): Add i386/x-sn to

@@ -1,5 +1,5 @@
 # Sony's Windows cc1.exe and cc1plus.exe were built with MSVC on 32-bit
-# Windows, which rounds double arithmetic to 53 bits.  An i686 MinGW
-# host does its double arithmetic in SSE2 to round the same way: the
-# register allocators weigh their candidates with doubles.
+# Windows, which rounds double arithmetic to 53 bits.  The i686 MinGW
+# and GNU/Linux hosts do their double arithmetic in SSE2 to round the
+# same way: the register allocators weigh their candidates with doubles.
 X_CFLAGS = -msse2 -mfpmath=sse
