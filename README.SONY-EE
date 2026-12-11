@@ -109,6 +109,42 @@ GCC 2.8.1 did, and cc1plus then reports undeclared names and emits
 template instantiations in another order.
 
 
+Checking
+--------
+
+The GNU/Linux programs were compared with Sony's own, which Sony built
+with GCC 2.8.1 in June 2000 (tool_chain/ee9911.tgz of the DTL-S2324
+disc; sha256 of ee-gcc 6a62eab1..., cpp e7140040..., cc1 67ccdce5...,
+cc1plus d3080d6a..., as cb909465...), both laid out as Sony's release
+lays them out, with the headers of Sony's package.  When they exit,
+Sony's programs free memory their own malloc never gave out, and on
+glibc 2.44 they abort before their streams are written; they were run
+with a preloaded library that writes the streams and ends the program
+with its status.
+
+- The compilers, through the driver with -S, on the 3,077 C and C++
+  files of gcc.c-torture, gcc.dg and g++.old-deja at -O0 -G8, -O1 -G0,
+  -O2 -G0, -O3 -G0, -O2 -g, -O2 -G0 -fexceptions and -O2 -G0
+  -fno-exceptions -fno-rtti, five runs each: the assembly, the messages
+  and the exit status are the same in 107,692 of the 107,695
+  comparisons.  Sony's cc1plus names some symbols from the time of day;
+  it was run with gettimeofday returning the process id and 0, which
+  gives the names this one always gives.
+- cc1 and cc1plus on 60 preprocessed C and C++ library units of a
+  PlayStation 2 game, with and without -fdata-sections: the same.
+- The assembler on the 15,408 assembly files Sony's compilers wrote in
+  the first run above, with the options Sony's driver gives it, and on
+  the 60 units' assembly: the objects and messages (but for the
+  program's path) are the same.
+- --help and --version of every program are the same.  cc1 -version
+  names the compiler that built it.
+
+The 3 runs that differ compile gcc.c-torture/compile/950922-1.c, on
+which cc1 reports a parse error and dies.  This one always dies of
+SIGSEGV; Sony's, as its address space is laid out, of SIGSEGV in 185 of
+200 runs at -O2 -G0 and of SIGILL in 15.
+
+
 Licence of this branch
 ----------------------
 
