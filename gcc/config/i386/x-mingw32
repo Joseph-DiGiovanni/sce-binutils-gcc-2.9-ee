@@ -1,0 +1,9 @@
+# Sony's cc1 and cc1plus were built for i386 GNU/Linux.  Built for
+# Windows, the compilers lay out their structures as there: bit-fields
+# as on GNU/Linux (-mno-ms-bitfields), and a long long, HOST_WIDE_INT,
+# and a double aligned to 4 in a structure (-mno-align-double), where
+# MinGW's GCC aligns them to 8.  What the compilers read past an
+# object, as some error paths do, is then what Sony's build read
+# there.  The double arithmetic is done on the x87 (-march=i686), as
+# there: the register allocators weigh their candidates with doubles.
+X_CFLAGS = -march=i686 -mno-ms-bitfields -mno-align-double

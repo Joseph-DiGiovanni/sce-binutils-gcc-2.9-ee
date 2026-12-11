@@ -1,5 +1,12 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/i386/x-mingw32: New file.
+	* configure.in (i[34567]86-*-mingw32*): Add i386/x-mingw32 to
+	xmake_file.
+	* configure: Regenerate.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* system.h (O_BINARY): Define as 0 if <fcntl.h> does not.
 	* cppfiles.c (open_include_file_name)
 	(hack_vms_include_specification): Open with O_BINARY.
