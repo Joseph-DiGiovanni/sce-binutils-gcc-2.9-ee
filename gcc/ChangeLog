@@ -1,5 +1,10 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* tree.c (append_random_chars): Add nothing to VALUE, so the
+	names are the same on every run.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* system.h (bcopy): Define as memmove, not memcpy, where the C
 	library has no bcopy.
 
