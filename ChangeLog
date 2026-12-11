@@ -1,5 +1,10 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* README.SONY-EE: Say how to build the assembler on i686 GNU/Linux.
+	* .gitignore: Add /build/.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config.sub: Translate the alias ee to mips64r5900-sky-elf, as
 	the config.sub of Sony's 2.9-ee-991111-01 does.
 	* contrib/mingw32-cc: New file.
