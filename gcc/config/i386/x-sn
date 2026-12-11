@@ -2,4 +2,7 @@
 # Windows, which rounds double arithmetic to 53 bits.  The i686 MinGW
 # and GNU/Linux hosts do their double arithmetic in SSE2 to round the
 # same way: the register allocators weigh their candidates with doubles.
-X_CFLAGS = -msse2 -mfpmath=sse
+# IMITATE_MSVC_BUILD does what msvcrt and Windows did for that build
+# where the host does not (system.h), and prints "compiled by CC" in
+# -version.
+X_CFLAGS = -msse2 -mfpmath=sse -DIMITATE_MSVC_BUILD
