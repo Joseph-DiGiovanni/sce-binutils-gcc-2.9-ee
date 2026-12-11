@@ -1,5 +1,9 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* sysdep.h (getuid, getgid): Define as 0 on MinGW.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* COPYING: The GNU GPL version 3, not version 2.
 
 1999-03-17  Martin Hunt  <hunt@cygnus.com>

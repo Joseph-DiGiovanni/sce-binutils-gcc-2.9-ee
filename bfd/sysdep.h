@@ -68,6 +68,12 @@ extern char *strrchr ();
 #include <unistd.h>
 #endif
 
+#ifdef __MINGW32__
+/* Windows has no user and group ids; archive members get 0.  */
+#define getuid() 0
+#define getgid() 0
+#endif
+
 #ifdef USE_BINARY_FOPEN
 #include "fopen-bin.h"
 #else

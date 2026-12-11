@@ -305,11 +305,12 @@ update_path (path, key)
     {
       int i;
       int len = strlen (path);
+      char *new_path = save_string (path, len);
 
-      path = save_string (path, len);
       for (i = 0; i < len; i++)
-	if (path[i] == '/')
-	  path[i] = DIR_SEPARATOR;
+	if (new_path[i] == '/')
+	  new_path[i] = DIR_SEPARATOR;
+      path = new_path;
     }
 #endif
 

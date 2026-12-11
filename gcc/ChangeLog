@@ -1,5 +1,11 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* prefix.c (update_path): Turn the separators of the copy of PATH
+	into DIR_SEPARATOR through a char *, not through PATH, which is
+	const.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* COPYING: The GNU GPL version 3, not version 2.
 
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
