@@ -1,3 +1,8 @@
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* config/tc-mips.c (append_insn): Test the INSN_SYNC flag of the
+	previous instruction with &, not &&, as Sony's ee-as does.
+
 1999-11-08  Andrew Haley  <aph@cygnus.com>
 
 	* app.c (do_scrub_chars): When in State 10, treat backslash
