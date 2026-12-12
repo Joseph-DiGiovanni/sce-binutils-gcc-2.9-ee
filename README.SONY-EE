@@ -144,6 +144,36 @@ which cc1 reports a parse error and dies.  This one always dies of
 SIGSEGV; Sony's, as its address space is laid out, of SIGSEGV in 185 of
 200 runs at -O2 -G0 and of SIGILL in 15.
 
+The Windows programs were compared in the same way, once each, under
+wibo 1.2.0 with four fixes (github.com/Joseph-DiGiovanni/wibo) that
+deliver an access violation to the program's handlers, give the main
+thread the stack the program asks for, start a thread with an empty
+SEH chain and leave room above the entry point's frame; and under
+Wine 11.23 where Sony's program exits non-zero or wibo's run differs,
+and on every 7th run of the driver.
+
+- Through the driver: 21,532 of the 21,539 runs are the same under
+  wibo; under Wine the 6,131 runs in which Sony's driver exits
+  non-zero (the 7 that differ under wibo among them) and the 2,198
+  others of every 7th run are the same.
+- cc1 and cc1plus on the 60 units, with and without -fdata-sections:
+  the same under both.
+- The assembler: the same on all 15,468 files under wibo, and under
+  Wine on the 13 in which Sony's exits non-zero.
+- --help and --version: the same under both.  cc1 and cc1plus
+  -version name the compiler that built them.
+
+The 7 runs that differ under wibo compile
+gcc.c-torture/compile/950922-1.c, on which cc1 dies, Sony's of SIGSEGV
+and this one of an access violation: wibo keeps only the low byte of its
+exit code 0xC0000005, so the driver reports a failure, not the signal,
+and deletes the assembly.  The comparison folds what every Windows
+program does: text written with CR LF, a program's name with .exe and
+the directory Windows gives argv[0], the working directory of -g as
+Windows names it, Wine's own report of a crash, and an exception's exit
+code, which the driver reports as the signal (the assembly of a run that
+dies so is compared as far as the shorter one goes).
+
 
 Licence of this branch
 ----------------------
