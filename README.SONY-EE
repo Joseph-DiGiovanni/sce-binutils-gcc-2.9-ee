@@ -81,9 +81,13 @@ Checking
 
 The assembler was compared with Sony's as.exe on the assembly GCC
 writes for 200 translation units (SN's GCC 2.95.3 and Sony's 2.9-ee
-compilers, -O2 -G0): every object is identical, byte for byte.
+compilers, -O2 -G0): every object is identical, byte for byte.  Both
+builds were also compared on the 6,427 files Sony's 2.9-ee-991111-01
+cc1 and cc1plus write for the C and C++ files below at -O2 -G0, -O0
+-G8 and -O2 -g: the objects are identical, and the messages but for
+the program's path.
 
-The compilers were compared with Sony's cpp.exe, cc1.exe and
+The GNU/Linux compilers were compared with Sony's cpp.exe, cc1.exe and
 cc1plus.exe, run with Wine 11.23, on the 3,077 C and C++ files of
 gcc.c-torture, gcc.dg and g++.old-deja, with the EE predefines of the
 driver, at -O0 -G8, -O1 -G0, -O2 -G0, -O3 -G0, -O0 -g, -O1 -g, -O2 -g,
@@ -103,9 +107,20 @@ bails out; and eh43.C gets two exception table entries less, because
 wibo's heap gives back the memory of a freed label where Sony's
 remove_handler, comparing labels by pointer, takes it for another.
 
+The Windows programs were compared the same way, run with wibo 1.2.0 and
+four fixes (github.com/Joseph-DiGiovanni/wibo: the two limits above, the
+SEH chain of a new thread and room above the entry point's frame), and
+with Wine 11.23 for the 10,472 runs that exit with another status than 0
+or differ under wibo, and for 3,000 others.  The assembly, the messages
+and the exit status are the same for all but 950922-1.c, on which both
+programs die of an access violation: what reaches the assembly file and
+stderr before then depends on the C library, linked into Sony's programs
+and msvcrt.dll for these (Wine's, under both runners).  Under wibo
+eh43.C differs as above.
+
 On 37 preprocessed C and C++ library units of a PlayStation 2 game the
-preprocessor output and the assembly are the same for all, with and
-without -fdata-sections.
+preprocessor output and the assembly are the same for all, from both
+builds, with and without -fdata-sections.
 
 Sony's Windows compilers say they are 2.9-ee-991111b/r4, a build with
 changes the 1.1 archive lacks; this branch adds them: four changes of
