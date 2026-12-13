@@ -4,9 +4,10 @@ Sony's GNU toolchain for the Emotion Engine, 2.9-ee-991111-01
 The sources of Sony Computer Entertainment's Linux toolchain
 2.9-ee-991111-01 (Tool Chain Release 2.0,
 ee-gcc-2.9-ee-991111-01-src.zip: the first commit, and Sony's sce-patch,
-the second), with a change that makes the assembler fill delay slots as
-Sony's own does, and the changes that rebuild its programs on i686
-GNU/Linux with a modern GCC, and build them for Windows:
+the second), with the changes that rebuild its programs on i686
+GNU/Linux with a modern GCC, and build them for Windows.  On this branch
+the assembler is the released source's: it leaves empty the delay slots
+that Sony's own ee-as fills (branch ee-991111-01-sony has its change):
 
   ee-gcc   the driver (gcc/xgcc)
   cpp      the preprocessor
@@ -134,8 +135,14 @@ with its status.
   PlayStation 2 game, with and without -fdata-sections: the same.
 - The assembler on the 15,408 assembly files Sony's compilers wrote in
   the first run above, with the options Sony's driver gives it, and on
-  the 60 units' assembly: the objects and messages (but for the
-  program's path) are the same.
+  the 60 units' assembly: as released, it differs from Sony's on 2,155
+  of them, each a delay slot Sony's fills, because it tests the
+  previous instruction's INSN_SYNC flag with && where Sony's tests it
+  with &.  The objects, the messages and the exit status are the same
+  as those of an independent build of the released source (ee/bin/as
+  of 2023, sha256 296af123...) on 41,284 assembly files: these, the
+  14,934 of an earlier run of the compilers, and the 10,882 of the
+  checks of 2.10-ee-001003-1.
 - --help and --version of every program are the same.  cc1 -version
   names the compiler that built it.
 
@@ -158,8 +165,8 @@ and on every 7th run of the driver.
   others of every 7th run are the same.
 - cc1 and cc1plus on the 60 units, with and without -fdata-sections:
   the same under both.
-- The assembler: the same on all 15,468 files under wibo, and under
-  Wine on the 13 in which Sony's exits non-zero.
+- The assembler: the same as that build of the released source on all
+  41,284 files under wibo.
 - --help and --version: the same under both.  cc1 and cc1plus
   -version name the compiler that built them.
 

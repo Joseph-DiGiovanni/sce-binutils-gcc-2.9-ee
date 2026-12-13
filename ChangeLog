@@ -1,3 +1,8 @@
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* README.SONY-EE: Say that this branch's assembler is the released
+	source's, and how it compares with Sony's and with another build.
+
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* README.SONY-EE: Say how the Windows programs compare with Sony's.
